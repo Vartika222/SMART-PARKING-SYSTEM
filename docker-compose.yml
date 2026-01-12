@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./alembic
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./parking_enforcement.db
+    volumes:
+      - ./alembic:/app
+    restart: unless-stopped
+
+  frontend:
+    build: ./smartparkingmanagementsystem-main
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    restart: unless-stopped
